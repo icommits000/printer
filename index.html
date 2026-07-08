@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Printer</title>
+<style>
+body { background:#f0f0f0; font-family:monospace; padding:20px; }
+#paper { background:white; width:400px; height:500px; margin:auto; padding:20px; box-shadow:0 0 10px #000; overflow:hidden; }
+.line { white-space:nowrap; }
+</style>
+</head>
+<body>
+<div id="paper"></div>
+<script>
+const chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*()';
+setInterval(() => {
+    let line = '';
+    for (let i=0; i<60; i++) line += chars[Math.floor(Math.random()*chars.length)];
+    document.getElementById('paper').innerHTML += `<div class="line">${line}</div>`;
+    if (document.getElementById('paper').children.length > 50) {
+        document.getElementById('paper').innerHTML = '';
+    }
+    // Звук печати
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    osc.frequency.value = 800 + Math.random()*400;
+    osc.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.01);
+}, 100);
+</script>
+</body>
+</html>
